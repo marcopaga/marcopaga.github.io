@@ -86,8 +86,8 @@ jobs:
         run: |
           echo "Checking blog posts for BlogPosting schema..."
 
-          # Find all blog post HTML files
-          blog_posts=$(find public/entries -name "index.html" 2>/dev/null || echo "")
+          # Exclude the section listing and Hugo's paginated listing pages.
+          blog_posts=$(find public/entries -mindepth 2 -name "index.html" -not -path '*/page/*/index.html' 2>/dev/null || echo "")
 
           if [ -z "$blog_posts" ]; then
             echo "⚠️  No blog posts found in public/entries/"
