@@ -7,29 +7,31 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v6
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           submodules: true  # Fetch Hugo themes
           fetch-depth: 0    # Fetch all history for .GitInfo and .Lastmod
+          persist-credentials: false
 
       - name: Setup Hugo
-        uses: peaceiris/actions-hugo@v3
+        uses: peaceiris/actions-hugo@d1c81a15d4e6dca7086a17b9c2565cb70fd576bf # v3.3.0
         with:
-          hugo-version: '0.170.1'
-          extended: true
+          hugo-version: '0.172.2'
 
       - name: Build
         run: hugo --minify --baseURL="https://marco-paga.eu"
 
       - name: Deploy to GitHub Pages
-        uses: peaceiris/actions-gh-pages@v4
+        uses: peaceiris/actions-gh-pages@84c30a85c19949d7eee79c4ff27748b70285e453 # v4.1.0
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./public
@@ -39,13 +41,17 @@ jobs:
     name: Run sitespeed.io performance monitoring
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
 
       - name: Run sitespeed.io container
         run: |
-          docker run -v "$(pwd):/sitespeed.io" \
-            sitespeedio/sitespeed.io:30.8.0 \
-            .github/sitespeed-urls.txt \
-            --budget.configPath .github/sitespeed-budget.json \
+          docker run --rm \
+            -v "$(pwd)/.github/sitespeed-urls.txt:/config/urls.txt:ro" \
+            -v "$(pwd)/.github/sitespeed-budget.json:/config/budget.json:ro" \
+            sitespeedio/sitespeed.io:44.2.0@sha256:c73c329bf8d834d5d0e6aa12710a8faa125272667baf44f1d6b5290473e6b7b3 \
+            /config/urls.txt \
+            --budget.configPath /config/budget.json \
             -n 1 \
             --sustainable.enable

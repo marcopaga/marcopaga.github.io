@@ -19,9 +19,6 @@ Access the site at http://localhost:1313
 hugo --minify --baseURL="https://marco-paga.eu"
 ```
 
-**DevContainer:**
-The repository includes a DevContainer configuration at `.devcontainer/devcontainer.json` that provides a ready-to-use Hugo environment.
-
 ## Architecture
 
 **Theme:**
@@ -49,21 +46,21 @@ The repository includes a DevContainer configuration at `.devcontainer/devcontai
 
 ## Deployment
 
-**GitHub Actions workflow (`.github/workflows/.github-pages.yml`):**
-- Triggers on pushes to `main` and `gh-action` branches
+**GitHub Actions workflow (`.github/workflows/deploy.yml`):**
+- Triggers on pushes to `main` and manual dispatch
 - Two jobs:
   1. `deploy`: Builds and deploys to GitHub Pages using `peaceiris/actions-gh-pages`
-  2. `run-sitespeed`: Performance testing with sitespeed.io
+  2. `sitespeed`: Performance testing with sitespeed.io
 
 **Test Workflow (`.github/workflows/test.yml`):**
 - Runs on all PRs and pushes to main
 - Two jobs:
   1. `build-test`: Validates Hugo build succeeds and uploads artifact
   2. `content-validation`: Checks critical pages exist and have valid HTML structure
-- Required to pass before PRs can be merged
+- Configure branch protection or a ruleset to require these checks before merging
 
 **Performance Monitoring:**
-- Sitespeed.io runs on every push/PR
+- Sitespeed.io runs on pushes to `main` and manual dispatch
 - Configuration: `.github/sitespeed-budget.json`
 - Test URLs: `.github/sitespeed-urls.txt`
 - Budgets include: total requests (max 100), transfer size (max 610KB), no third-party requests, performance score targets, and CO2 emissions limits
@@ -72,7 +69,7 @@ The repository includes a DevContainer configuration at `.devcontainer/devcontai
 
 **Renovate Bot (`renovate.json`):**
 - Runs weekly (Mondays before 6am CET)
-- Auto-merges safe updates (patches and minors) after tests pass
+- Auto-merges GitHub Actions patch/minor updates and Docker image patches after required checks pass
 - Requires manual review for major updates and Hugo version changes
 - Groups related updates together
 - Rate limits: max 5 PRs concurrent, 2 per hour
