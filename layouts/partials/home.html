@@ -1,0 +1,47 @@
+<section class="container home-profile">
+  <div class="home-intro">
+    <div class="home-intro-text">
+      <p class="eyebrow">{{ .Site.Params.jobTitle }}</p>
+      <h1>{{ .Site.Params.author }}</h1>
+      <p class="home-lead">I work on solution design and architecture, helping teams develop technical solutions and strengthen the technical and organizational capabilities needed to deliver them.</p>
+      <p class="home-motto">{{ .Site.Params.info }}</p>
+      <div class="home-links">
+        <a class="primary-link" href="{{ "about-me/" | relLangURL }}">More about me <span aria-hidden="true">&rarr;</span></a>
+        <a href="{{ .Site.Params.linkedInProfile }}">LinkedIn <span aria-hidden="true">&nearr;</span></a>
+      </div>
+    </div>
+    {{ with .Site.Params.avatarurl }}
+      <img class="home-avatar" src="{{ . | relURL }}" alt="Portrait of {{ $.Site.Params.author }}">
+    {{ end }}
+  </div>
+
+  <section class="home-focus" aria-labelledby="focus-title">
+    <p class="eyebrow">What I do</p>
+    <h2 id="focus-title">From ideas to solutions, together.</h2>
+    <div class="focus-grid">
+      <article>
+        <h3>Solution design</h3>
+        <p>Understanding requirements and shaping approaches to complex challenges.</p>
+      </article>
+      <article>
+        <h3>Solution architecture</h3>
+        <p>Designing technical solutions with a view to the systems and context around them.</p>
+      </article>
+      <article>
+        <h3>Team enablement</h3>
+        <p>Supporting teams in building the technical and organizational capabilities to deliver.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="home-explore" aria-labelledby="explore-title">
+    <h2 id="explore-title">Explore more</h2>
+    <p>Read about my experience, ideas and work.</p>
+    <div class="home-links">
+      <a href="{{ "about-me/" | relLangURL }}">About me <span aria-hidden="true">&rarr;</span></a>
+      <a href="{{ "articles/" | relLangURL }}">Articles <span aria-hidden="true">&rarr;</span></a>
+      <a href="{{ "entries/" | relLangURL }}">Posts <span aria-hidden="true">&rarr;</span></a>
+      <a href="{{ .Site.Params.githubProfile }}">GitHub <span aria-hidden="true">&nearr;</span></a>
+    </div>
+  </section>
+</section>
