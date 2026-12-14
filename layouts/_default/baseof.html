@@ -134,18 +134,6 @@
 
     {{ template "_internal/google_analytics.html" . }}
 
-  <script src="{{ "js/app.js" | relURL }}"></script>
-  {{ with .Site.Params.fixedbarContentAfter }}
-  <script>
-  (function($) {
-    $(function() {
-      $('#privateTrigger').on('click', function() {
-        $('.private').slideToggle();
-        $('#privateTriggerText').text("{{ . }}");
-      });
-    });
-   })(jQuery);
-  </script>
-  {{ end }}
+  <script src="{{ "js/app.js" | relURL }}"{{ with .Site.Params.fixedbarContentAfter }} data-private-after="{{ . }}"{{ end }}></script>
   </body>
 </html>

@@ -1,6 +1,6 @@
 # Homepage
 
-This page can be edited in a DevContainer which is specified in [.devcontainer/devcontainer.json](./.devcontainer/devcontainer.json). The container provides a hugo environment out of the box.
+Install Hugo locally to edit and preview this site. CI currently uses Hugo 0.172.2.
 
 ## Edit & Preview
 
@@ -18,15 +18,12 @@ This repository uses Renovate bot for automated dependency updates with built-in
 2. **Test workflow** (`.github/workflows/test.yml`) automatically validates all PRs:
    - **Build test**: Verifies Hugo builds successfully
    - **Content validation**: Checks critical pages exist and have valid HTML structure
-3. **Auto-merge**: Patch and minor updates auto-merge after tests pass
+3. **Auto-merge**: GitHub Actions patch/minor updates and Docker image patches can auto-merge after required checks pass
 4. **Manual review**: Major updates and Hugo version changes require manual approval
 
 ### What Gets Auto-Merged
 
-- ✅ Patch updates (e.g., v1.2.3 → v1.2.4)
-- ✅ Minor updates (e.g., v1.2.0 → v1.3.0)
-- ✅ GitHub Actions updates
-- ✅ Ubuntu runner updates
+- ✅ GitHub Actions patch and minor updates
 - ✅ Docker image patches
 
 ### What Requires Manual Review
@@ -35,8 +32,13 @@ This repository uses Renovate bot for automated dependency updates with built-in
 - ⚠️ Hugo version updates (breaking changes common)
 - ⚠️ Theme submodule updates
 
+Configure branch protection or a ruleset for `main` requiring `build-test`,
+`content-validation`, and `validate-seo` before enabling auto-merge. Restrict
+bypass permissions. Renovate relies on GitHub to enforce these requirements.
+See [RENOVATE_SETUP.md](./RENOVATE_SETUP.md) for setup details.
+
 ### Configuration Files
 
 - `renovate.json`: Renovate bot configuration with auto-merge rules
 - `.github/workflows/test.yml`: Automated testing workflow
-- `.github/workflows/.github-pages.yml`: Deployment workflow
+- `.github/workflows/deploy.yml`: Deployment workflow

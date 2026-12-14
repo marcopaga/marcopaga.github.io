@@ -1,24 +1,31 @@
 {
-  "extends": ["config:base"],
+  "extends": ["config:recommended"],
   "labels": ["dependencies", "renovate"],
   "schedule": ["before 6am on monday"],
   "timezone": "Europe/Berlin",
+  "customManagers": [
+    {
+      "customType": "regex",
+      "managerFilePatterns": ["/\\.github/workflows/deploy\\.yml$/"],
+      "matchStrings": ["(?<depName>sitespeedio/sitespeed\\.io):(?<currentValue>[0-9.]+)@(?<currentDigest>sha256:[a-f0-9]+)"],
+      "datasourceTemplate": "docker"
+    }
+  ],
   "packageRules": [
     {
       "description": "Auto-merge GitHub Actions patch/minor updates",
       "matchManagers": ["github-actions"],
+      "matchDepTypes": ["action", "workflow"],
       "matchUpdateTypes": ["patch", "minor"],
       "automerge": true,
-      "automergeType": "pr",
-      "requiredStatusChecks": ["build-test", "content-validation"]
+      "automergeType": "pr"
     },
     {
       "description": "Auto-merge Docker image patches",
       "matchDatasources": ["docker"],
       "matchUpdateTypes": ["patch"],
       "automerge": true,
-      "automergeType": "pr",
-      "requiredStatusChecks": ["build-test", "content-validation"]
+      "automergeType": "pr"
     },
     {
       "description": "Manual review for major updates",
@@ -28,13 +35,15 @@
     },
     {
       "description": "Never auto-merge Hugo version",
-      "matchPackageNames": ["gohugoio/hugo"],
+      "matchPackageNames": ["gohugoio/hugo", "hugo"],
       "automerge": false,
       "labels": ["hugo-update", "needs-manual-review"]
     },
     {
       "description": "Group GitHub Actions updates",
       "matchManagers": ["github-actions"],
+      "matchDepTypes": ["action", "workflow"],
+      "matchUpdateTypes": ["patch", "minor"],
       "groupName": "GitHub Actions"
     }
   ],
