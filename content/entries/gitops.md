@@ -1,5 +1,6 @@
 ---
 title: "Gitops"
+contentLanguage: "de"
 date: 2022-04-12T08:17:03+01:00
 lastmod: 2022-04-12T08:17:03+01:00
 description: "Comprehensive guide to implementing GitOps with Flux CD and Kubernetes. Learn about Infrastructure as Code principles, pull-based deployments, GitOps workflows, and practical examples for modern cloud-native deployments."

@@ -1,5 +1,6 @@
 ---
 title: "Ein Jahr Podcasting: Mut machen mit Geschichten aus der deutschen Tech-Szene"
+contentLanguage: "de"
 date: 2026-01-30T00:00:00+01:00
 lastmod: 2026-01-30T00:00:00+01:00
 description: "Reflections on a year of podcasting with SoftwerkerCast, featuring inspiring conversations with tech leaders from German companies about AI, innovation, and digital transformation."
