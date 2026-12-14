@@ -34,6 +34,12 @@ p a:focus, p a:hover { color: var(--ink); }
 .navigation-title { font-weight: 750; }
 .content { margin-top: 0; margin-bottom: 7rem; }
 .footer { color: var(--muted); font-size: 1.3rem; }
+.fixed-bar { transition: transform .3s ease; }
+.fixed-bar-hidden { transform: translateY(100%); }
+
+@media (prefers-reduced-motion: reduce) {
+  .fixed-bar { transition: none; }
+}
 
 .home-profile { padding-top: clamp(5rem, 9vw, 10rem); }
 .home-intro { display: flex; align-items: center; justify-content: space-between; gap: 5rem; }
