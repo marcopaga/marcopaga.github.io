@@ -23,8 +23,8 @@ pygmentsUseClasses = true
 
 [params]
     author = "Marco Paga"
-    description = "Marco Paga - Senior Solution Architect specializing in Cloud-Native Architecture, DevOps, and Green IT"
-    keywords = "solution architect,cloud-native,kubernetes,devops,green it,software architecture,codecentric"
+    description = "Marco Paga is a Solution Consultant working on solution design, architecture, and technical and organizational team enablement."
+    keywords = "solution design,solution architecture,team enablement,software architecture,cloud-native,devops,codecentric"
     info = "Expanding my comfort zone every day"
     avatarurl = "images/bac-fra-avatar.png"
     footercontent = "✌️"
@@ -35,7 +35,7 @@ pygmentsUseClasses = true
     hideCopyright = true
 
     # Author and organization information
-    jobTitle = "Senior Solution Architect"
+    jobTitle = "Solution Consultant"
     company = "codecentric AG"
     twitterHandle = "@m_p_dus"
     linkedInProfile = "https://www.linkedin.com/in/marco-paga-1925b2b1/"
@@ -59,7 +59,7 @@ pygmentsUseClasses = true
     thumbnail = "images/tn.png"
 
     # Custom CSS
-    custom_css = ["css/custom-aeo.css"]
+    custom_css = ["css/custom-aeo.css", "css/custom.css"]
 
     # Alignment of Mobile Menu items
     itemscentered = true
@@ -95,8 +95,8 @@ pygmentsUseClasses = true
         [languages.en.params]
             author = "Marco Paga"
             info = "Expanding my comfort zone every day"
-            description = "Marco Paga - Senior Solution Architect specializing in Cloud-Native Architecture, DevOps, and Green IT"
-            keywords = "solution architect,cloud-native,kubernetes,devops,green it,software architecture,codecentric"
+            description = "Marco Paga is a Solution Consultant working on solution design, architecture, and technical and organizational team enablement."
+            keywords = "solution design,solution architecture,team enablement,software architecture,cloud-native,devops,codecentric"
 
         [languages.en.menu] # It is possible to change the menu too.
 

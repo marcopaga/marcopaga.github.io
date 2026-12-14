@@ -3,7 +3,7 @@
   "@context": "https://schema.org",
   "@type": "Person",
   "name": "{{ .Site.Params.author }}",
-  "jobTitle": "Senior Solution Architect",
+  "jobTitle": "{{ .Site.Params.jobTitle }}",
   "worksFor": {
     "@type": "Organization",
     "name": "codecentric AG"
@@ -15,11 +15,18 @@
     "https://www.linkedin.com/in/marco-paga-1925b2b1/"
   ],
   "knowsAbout": [
+    "Solution Design",
+    "Solution Architecture",
+    "Technical and Organizational Team Enablement",
+    "Agentic Software Development",
+    "Harness Engineering",
+    "AI-Assisted Solution Design and Architecture",
+    "Frontier and Open-Weight Models",
+    "Local AI Models",
     "Cloud-Native Architecture",
     "Kubernetes",
     "DevOps",
     "GitOps",
-    "Green IT",
     "Platform Engineering",
     "CI/CD",
     "Tekton",
@@ -28,13 +35,6 @@
   ],
   "description": "{{ .Site.Params.description }}",
   "image": "{{ .Site.BaseURL }}{{ .Site.Params.avatarurl }}",
-  "hasCredential": [
-    {
-      "@type": "EducationalOccupationalCredential",
-      "credentialCategory": "certification",
-      "name": "Kubernetes for Developers Trainer"
-    }
-  ],
   "award": [
     "codecentric Community Award 2025 - Best Podcast or Vlog",
     "codecentric Community Award 2024 - Best Podcast or Vlog"
