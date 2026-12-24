@@ -50,7 +50,7 @@ jobs:
           docker run --rm \
             -v "$(pwd)/.github/sitespeed-urls.txt:/config/urls.txt:ro" \
             -v "$(pwd)/.github/sitespeed-budget.json:/config/budget.json:ro" \
-            sitespeedio/sitespeed.io:44.2.0@sha256:c73c329bf8d834d5d0e6aa12710a8faa125272667baf44f1d6b5290473e6b7b3 \
+            sitespeedio/sitespeed.io:44.7.0@sha256:5344904b5c4cc7de2cb24ff45869eba0a9ea26ac4639e604b2119fecc58d2bed \
             /config/urls.txt \
             --budget.configPath /config/budget.json \
             -n 1 \
